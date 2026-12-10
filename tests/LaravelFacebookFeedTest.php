@@ -8,10 +8,10 @@ use Wearepixel\LaravelFacebookFeed\LaravelFacebookFeed;
 function validProduct(array $overrides = []): array
 {
     return array_merge([
-        'id'         => 'prod-1',
-        'link'       => 'https://example.com/product',
-        'title'      => 'Test Product',
-        'price'      => '29.99 AUD',
+        'id' => 'prod-1',
+        'link' => 'https://example.com/product',
+        'title' => 'Test Product',
+        'price' => '29.99 AUD',
         'image_link' => 'https://example.com/image.jpg',
     ], $overrides);
 }
