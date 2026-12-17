@@ -107,6 +107,20 @@ describe('toXml', function () {
         expect(substr_count($xml, '<item>'))->toBe(2);
     });
 
+    it('keeps product values that look like item_001', function () {
+        $feed = LaravelFacebookFeed::init('', '', '');
+        $feed->addItem(validProduct([
+            'id' => 'item_001',
+            'link' => 'https://example.com/products/item_001',
+        ]));
+
+        $xml = $feed->toXml();
+
+        expect($xml)
+            ->toContain('<id>item_001</id>')
+            ->toContain('<link>https://example.com/products/item_001</link>');
+    });
+
     it('includes product price and image_link fields', function () {
         $feed = LaravelFacebookFeed::init('', '', '');
         $feed->addItem(validProduct());

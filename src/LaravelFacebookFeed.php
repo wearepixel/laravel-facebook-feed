@@ -62,17 +62,13 @@ class LaravelFacebookFeed
             ],
         ];
 
-        foreach ($this->products as $key => $product) {
-            $data['rss']['channel']['item_'.$key] = $product;
+        if ($this->products !== []) {
+            $data['rss']['channel']['item'] = $this->products;
         }
 
         $xml = ArrayToXml::convert($data, '');
-        $xml = str_replace(['    ', '<root>', '</root>', "\n", "\r", '<remove>remove</remove>'], '', $xml);
-        // spatie/array-to-xml does not support repeated keys, so products are keyed as
-        // item_0, item_1, etc. and renamed back to <item> tags here.
-        $xml = (string) preg_replace('/item_\d+/', 'item', $xml);
 
-        return $xml;
+        return str_replace(['    ', '<root>', '</root>', "\n", "\r", '<remove>remove</remove>'], '', $xml);
     }
 
     public function generate(): Response
