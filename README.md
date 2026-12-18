@@ -1,4 +1,4 @@
-# Laravel Facebook Feed
+[![Laravel Facebook Feed](.github/banner.png)](https://wearepixel.com.au/docs/laravel-facebook-feed)
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/wearepixel/laravel-facebook-feed.svg)](https://packagist.org/packages/wearepixel/laravel-facebook-feed)
 [![Tests](https://img.shields.io/github/actions/workflow/status/wearepixel/laravel-facebook-feed/tests.yml?label=tests)](https://github.com/wearepixel/laravel-facebook-feed/actions/workflows/tests.yml)
@@ -6,14 +6,14 @@
 [![Total Downloads](https://img.shields.io/packagist/dt/wearepixel/laravel-facebook-feed.svg)](https://packagist.org/packages/wearepixel/laravel-facebook-feed)
 [![License](https://img.shields.io/packagist/l/wearepixel/laravel-facebook-feed.svg)](https://packagist.org/packages/wearepixel/laravel-facebook-feed)
 
-A simple package to easily create an XML feed for the Facebook Catalog API to parse and retrieve your products.
+Generate an XML product feed for a Facebook catalog from your Laravel app. Full documentation is at [wearepixel.com.au/docs/laravel-facebook-feed](https://wearepixel.com.au/docs/laravel-facebook-feed).
 
-We recommend adding this to an API controller and generating it on the fly so your feed is always up to date.
+Return the feed from a controller so it is generated on each request and always matches your products.
 
 ## Requirements
 
 - PHP 8.4+
-- Laravel 10, 11, or 12
+- Laravel 10, 11, 12 or 13
 
 ## Installation
 
@@ -55,23 +55,9 @@ return $feed->generate();
 
 Any additional fields supported by the [Facebook Product Feed Specification](https://www.facebook.com/business/help/120325381656392) can be passed alongside the required fields.
 
-### Methods
+## Upgrading from 2.x
 
-**`LaravelFacebookFeed::init(string $title, string $description, string $link): static`**
-
-Creates a new feed instance with channel metadata.
-
-**`$feed->addItem(array $item): void`**
-
-Adds a product to the feed. Throws `MissingRequiredFieldException` if any required field is absent.
-
-**`$feed->toXml(): string`**
-
-Returns the feed as an XML string.
-
-**`$feed->generate(): Response`**
-
-Returns an HTTP response with the XML content and `application/rss+xml` content type. Suitable for returning directly from a controller.
+See the [upgrade guide](https://wearepixel.com.au/docs/laravel-facebook-feed/v3/upgrade-guide).
 
 ## Testing
 
